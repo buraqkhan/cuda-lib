@@ -1,0 +1,5 @@
+.vscode/
+*.o
+__pycache__
+.git
+matmul_l5.ipynb

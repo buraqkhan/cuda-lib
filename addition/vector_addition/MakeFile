@@ -1,0 +1,17 @@
+CUDA_HOME  = /home/buraq/projects/miniconda3/envs/cuda
+NVCC       = $(CUDA_HOME)/bin/nvcc
+NVCC_FLAGS = -O3 -I$(CUDA_HOME)/include -ccbin /usr/bin/g++-12
+LD_FLAGS   = -L$(CUDA_HOME)/lib -Xlinker=-rpath -Xlinker=$(CUDA_HOME)/lib -lcudart
+EXE	        = vector_addition
+OBJ	        = vector_addition.o
+
+default: $(EXE)
+
+vector_addition.o: vector_addition.cu MakeFile
+	$(NVCC) -c -o $@ vector_addition.cu $(NVCC_FLAGS)
+
+$(EXE): $(OBJ) MakeFile
+	$(NVCC) $(OBJ) -o $(EXE) $(NVCC_FLAGS) $(LD_FLAGS)
+
+clean:
+	rm -rf *.o $(EXE)
